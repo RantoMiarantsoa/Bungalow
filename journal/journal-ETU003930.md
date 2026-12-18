@@ -21,6 +21,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 11h14| 1 |Validation des dates (R1)|`5b49372`  |arrive:16/12/2026, depart:25/12/2026:refus  | Inversement du date depart et arrive, corrigé|
 | 2 |18/12 12:16 |1 |Validatio capacite R2 |`a4dcbab`|adulte:15,enfant 6 |Oubli du [] dans l'erreurs |
 | 3 | 18/12 12:33|1 |Sejour nuit |`687b6c4`  | arrive:19/12/2026,depart:20/01/2026, adulte:0 enfant:2| |
+| 4| 18/12 13:58|2 |Saison|`9c36df5`  | arrive:18/12/2026,depart:24/12/2026, tarif: 1 080 000 Ar| |
+| 4| 18/12 14:18|2 |TarifWeekend|`64db969`  | arrive:18/12/2026,depart:24/12/2026, tarif: 1 152 000 Ar| |
+| 5| 18/12 14:43|2 |Sejour Min|`6dae4a9`  | Jour spécial:24/12/2026	28/12/2026,Haute saison:18/12/2026	20/12/2026,Autre saison:10/03/2027 10/03/2027| |
+
+
 
 ## Relectures croisées
 
@@ -36,6 +41,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
+| 1 | `niveau-1` |niveau-1 | 92c3a04f556921fba4e815c26f6cf49b0f440ed1 
+| 2 | `niveau-2` |niveau-2 |53bafc8dbb6e8a2c6cc8faadb6b08b9ddcce5f5f
 | 3 | `niveau-3` | |
