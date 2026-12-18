@@ -41,7 +41,24 @@ function demande(): array
         'enfants' => (int) $d->enfants,
     ];
 }
+function capacite(int $id): int
+{
+    $db = Base::ouvrir();
 
+    $stmt = $db->prepare(
+        'SELECT capacite FROM bungalow WHERE id = :id'
+    );
+
+    $stmt->execute(['id' => $id]);
+
+    $capacite = $stmt->fetchColumn();
+
+    if ($capacite === false) {
+        throw new RuntimeException("Bungalow introuvable.");
+    }
+
+    return (int) $capacite;
+}
 /** Date du jour du formulaire (simulation). Par défaut : la vraie date du jour. */
 function jourDuFormulaire(): string
 {
@@ -57,16 +74,26 @@ Flight::route('GET /', fn () => page());
 //   POST /annuler/@id    annule une réservation
 Flight::route('POST /devis', function () {
 
-    $date = demande();
+    $data = demande();
+    $capacite = capacite($data['id_bungalow']);
+$erreurs = [];
 
-    $erreurs = Validation::verifierReservation(
-        $date['depart'],
-        $date['arrivee']
-    );
+  $erreurs = array_merge(
+    $erreurs,
+    Validation::verifierReservation(
+        $data['depart'],
+        $data['arrivee']
+    )
+);
+
+$erreurs = array_merge(
+    $erreurs,
+    Validation::verifierCapacite($data['adultes'],$data['enfants'],$capacite)
+);
 
     if (!empty($erreurs)) {
         page([
-            'saisie' => $date,
+            'saisie' => $data,
             'resultat' => [
                 'erreurs' => $erreurs,
                 'lignes' => [],

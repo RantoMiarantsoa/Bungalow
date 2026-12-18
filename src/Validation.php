@@ -33,4 +33,21 @@ final class Validation
 
         return $erreurs;
     }
+
+public static function verifierCapacite(
+        int $adulte,
+        int $enfant,
+        int $capacite
+    ): array {
+        $erreurs = [];
+
+        $personne = $adulte + (int) ceil($enfant / 2);
+
+        if ($capacite < $personne) {
+            $erreurs[] = "Le nombre de personnes dépasse la capacité du bungalow. "
+                . "Capacité maximale : $capacite personnes.";
+        }
+
+        return $erreurs;
+    }
 }

@@ -61,8 +61,8 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | Classe `Validation` : dates réelles `AAAA-MM-JJ`, arrivée non passée, départ strictement après l'arrivée | |
-| ☐ | Capacité : `adultes + ceil(enfants/2)` ne dépasse pas la capacité du bungalow | |
+| x | Classe `Validation` : dates réelles `AAAA-MM-JJ`, arrivée non passée, départ strictement après l'arrivée | |
+| x| Capacité : `adultes + ceil(enfants/2)` ne dépasse pas la capacité du bungalow | |
 | ☐ | Durée maximale de 30 nuits, au moins 1 adulte | |
 | ☐ | Date invalide : **seul** ce refus s'affiche | |
 | ☐ | Refus d'un bungalow inexistant | |
