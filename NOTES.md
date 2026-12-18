@@ -8,8 +8,8 @@
 | Niveau | Personne A | Personne B |
 |---|---|---|
 | 1 |Miarantsoa | |
-| 2 | | |
-| 3 | | |
+| 2 | Miarantsoa| |
+| 3 | Miarantsoa| |
 
 ## Architecture choisie
 
@@ -30,13 +30,22 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+|---|---:|---:|
+| 14 jours ou plus | 0 % | 28 jours ou plus : 0 % |
+| 7 à 13 jours | 30 % | 14 à 27 jours : 30 % |
+| 2 à 6 jours | 70 % | 4 à 13 jours : 70 % |
+| 0 à 1 jour | 100 % | 0 à 3 jours : 100 % |
+| Arrivée dépassée | 100 % | 100 % |
 
 ## Réponses aux questions
 
-1. 
-2. 
+1. - Le début de la période 1 est avant la fin de la période 2.
+    -La fin de la période 1 est après le début de la période 2.
+2. La disponibilité doit accepter une arrivée le jour d'un départ parce que la date de départ n'est pas une nuit occupée.
+    Un client réserve le bungalow du 10 au 14 janvier 2027.
+- Il arrive le 10 janvier.
+- Il passe les nuits du 10, 11, 12 et 13 janvier.
+- Il quitte le bungalow le 14 janvier au matin.
 
 ## Bogue le plus instructif
 

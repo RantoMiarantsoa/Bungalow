@@ -11,6 +11,9 @@ use Bungalows\Reservation;
 use Bungalows\Validation;
 use Bungalows\Tarif;
 use Bungalows\Saison;
+use Bungalows\Annulation;
+use RuntimeException;
+use Throwable;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -108,7 +111,7 @@ Flight::route('POST /devis', function () {
         $data['adultes']
     );
 
-    // 3. Vérifier la capacité
+  
     $erreurs = array_merge(
         $erreurs,
         Validation::verifierCapacite(
@@ -118,7 +121,7 @@ Flight::route('POST /devis', function () {
         )
     );
 
-    
+  
     $disponibilite = new Disponibilite($db);
 
     $erreurs = array_merge(
@@ -130,7 +133,7 @@ Flight::route('POST /devis', function () {
         )
     );
 
-
+  
     if (!empty($erreurs)) {
         page([
             'saisie' => $data,
@@ -144,7 +147,7 @@ Flight::route('POST /devis', function () {
         return;
     }
 
-    
+  
     $devis = new Devis($db);
 
     $remiseFidelite = $devis->remiseFidelite(
@@ -153,21 +156,21 @@ Flight::route('POST /devis', function () {
         $data['depart']
     );
 
-
+   
     $total = Tarif::tarif(
         $data['arrivee'],
         $data['depart'],
         $data['id_bungalow']
     );
 
-    
+ 
     $details = Saison::detailNuits(
         $data['arrivee'],
         $data['depart'],
         $data['id_bungalow']
     );
 
-
+  
     page([
         'saisie' => $data,
         'resultat' => [
@@ -188,15 +191,15 @@ Flight::route('POST /devis', function () {
 });
 
 Flight::route('POST /reserver', function () {
-
+    
     $data = demande();
     $db = Base::ouvrir();
-
+    
     try {
         $reservation = new Reservation($db);
-
+        
         $reservation->enregistrer($data);
-
+        
         page([
             'saisie' => [],
             'message' => [
@@ -213,9 +216,43 @@ Flight::route('POST /reserver', function () {
             'message' => [
                 'type' => 'erreur',
                 'texte' => $e->getMessage()
-            ],
-            'resultat' => null
-        ]);
+                ],
+                'resultat' => null
+                ]);
+                }
+});
+            
+                Flight::route('POST /annuler/@id', function ($id) {
+    $db = Base::ouvrir();
+
+    $dateAnnulation = (string) Flight::request()->data->jour;
+
+    try {
+        $ok = Annulation::annuler(
+            $db,
+            (int) $id,
+            $dateAnnulation
+        );
+
+        if (!$ok) {
+            throw new RuntimeException(
+                "Réservation introuvable ou déjà annulée."
+            );
+        }
+
+        $message = [
+            'type' => 'ok',
+            'texte' => 'Réservation annulée avec succès.'
+        ];
+
+    } catch (Throwable $e) {
+
+        $message = [
+            'type' => 'erreur',
+            'texte' => $e->getMessage()
+        ];
     }
+
+    page(['message' => $message]);
 });
 Flight::start();
