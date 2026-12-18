@@ -1,11 +1,10 @@
 <?php
 declare(strict_types=1);
-
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
-
+use Bungalows\Validation;
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 /**
@@ -56,5 +55,29 @@ Flight::route('GET /', fn () => page());
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
+Flight::route('POST /devis', function () {
+
+    $date = demande();
+
+    $erreurs = Validation::verifierReservation(
+        $date['depart'],
+        $date['arrivee']
+    );
+
+    if (!empty($erreurs)) {
+        page([
+            'saisie' => $date,
+            'resultat' => [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ]
+        ]);
+
+        return;
+    }
+
+});
 
 Flight::start();
