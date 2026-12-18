@@ -102,7 +102,7 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 | x | `Saison` : coefficient 100, 120 ou 150 pour une nuit (R5) | |
 | x | `Tarif::prixNuit(base, date)` : saison × week-end, arrondi entier (R6) | |
 | x | Week-end : vendredi et samedi à +20 % | |
-| ☐ | `Tarif::detailNuits(arrivee, depart)` : détail nuit par nuit | |
+| x| `Tarif::detailNuits(arrivee, depart)` : détail nuit par nuit | |
 | x | Séjour minimal (R7) : 5 nuits, 3 nuits ou 1 nuit | |
 
 ### Personne B : devis (R8 à R12)
@@ -120,8 +120,8 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche |
 |---|---|
-| ☐ | Dérouler les cas A à H et les cas de séjour minimal |
-| ☐ | Répondre aux **questions 3 et 4** dans `NOTES.md` |
+| x | Dérouler les cas A à H et les cas de séjour minimal |
+| x | Répondre aux **questions 3 et 4** dans `NOTES.md` |
 
 **Relecture croisée :** échange des rôles (A relit le devis de B, B relit le tarif de A).
 
@@ -135,9 +135,9 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | **Table de décision** dans `NOTES.md` (paliers × 2 saisons) | |
-| ☐ | Classe `Annulation` : jours avant l'arrivée, seuils doublés si la **nuit d'arrivée** est de haute saison | |
-| ☐ | Pénalité, remboursement et reste dû (`max(0, …)`) | |
+| x | **Table de décision** dans `NOTES.md` (paliers × 2 saisons) | |
+| x | Classe `Annulation` : jours avant l'arrivée, seuils doublés si la **nuit d'arrivée** est de haute saison | |
+| x | Pénalité, remboursement et reste dû (`max(0, …)`) | |
 | ☐ | Suppression **logique** : statut `ANNULEE`, pénalité, remboursement, date | |
 | ☐ | Refus : réservation inconnue, déjà annulée, date d'annulation ≥ départ | |
 | ☐ | Route `POST /annuler/@id` | |

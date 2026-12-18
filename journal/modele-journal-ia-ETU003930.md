@@ -22,15 +22,17 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 11h25|chat gpt |Explication du code dans index.php | | | | 5b49372|
 | 2 | | 11h30|chat gpt |Comment afficher l'erreur |gardé|relecture | 5b49372|
 | 3 | | 12:00|chat gpt |Comment utiliser la variable erreur pour tout les validations gardé| |relecture | 5b49372|
-| 3 | | 14:10|chat gpt |Verifier si un jour est wekend| gardé|jeu d'essaie | 5b49372|
-| 4| | 13:45|chat gpt |Fonction qui verifie les chevauchement des dates pour les coefficient| gardé|jeu d'essai | 9c36df5|
+| 4 | | 14:10|chat gpt |Verifier si un jour est wekend| gardé|jeu d'essaie | 5b49372|
+| 5| | 13:45|chat gpt |Fonction qui verifie les chevauchement des dates pour les coefficient| gardé|jeu d'essai | 9c36df5|
+| 6| | 16:08|chat gpt |Pourcentage annulation| modifier|J'ai modifier le calcul du différence entre 2 date en utilisant ceux de la classe Date|relecture | |
+| 7| | 16:19|chat gpt |annulation| refuser|modifier:j'ai séparer une grande fonction en plusieur fonction | |
 
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : l'utilisation du validation directe dans index.php , il avait utiliser directement le $data pour la functoion
 2. Une chose comprise grâce à elle :array_merge
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R1,R5
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R1,R5,R7
 
 ## Déclaration
 
