@@ -44,11 +44,11 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Qui | Hash |
 |---|---|---|---|
-| ☐ | Créer le dépôt public vide, ajouter l'autre personne avec droit d'écriture | A | |
-| ☐ | `git init`, premier commit `Projet de départ`, `git push -u origin main` | A | |
-| ☐ | `git clone`, vérifier l'accès en navigation privée | B | |
-| ☐ | Copier les modèles vers `journal/journal-ETU…md` et `journal/journal-ia-ETU…md` | A et B | |
-| ☐ | `composer install` et `php -S localhost:8000 -t public`, vérifier que la page s'affiche | A et B | |
+| x | Créer le dépôt public vide, ajouter l'autre personne avec droit d'écriture | A | |
+| x | `git init`, premier commit `Projet de départ`, `git push -u origin main` | A | |
+| x | `git clone`, vérifier l'accès en navigation privée | B | |
+| x | Copier les modèles vers `journal/journal-ETU…md` et `journal/journal-ia-ETU…md` | A et B | |
+| x | `composer install` et `php -S localhost:8000 -t public`, vérifier que la page s'affiche | A et B | |
 | ☐ | Convenir des interfaces (voir section dédiée plus bas) | A et B | |
 
 ---
@@ -61,8 +61,8 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | Classe `Validation` : dates réelles `AAAA-MM-JJ`, arrivée non passée, départ strictement après l'arrivée | |
-| ☐ | Capacité : `adultes + ceil(enfants/2)` ne dépasse pas la capacité du bungalow | |
+| x | Classe `Validation` : dates réelles `AAAA-MM-JJ`, arrivée non passée, départ strictement après l'arrivée | |
+| x| Capacité : `adultes + ceil(enfants/2)` ne dépasse pas la capacité du bungalow | |
 | ☐ | Durée maximale de 30 nuits, au moins 1 adulte | |
 | ☐ | Date invalide : **seul** ce refus s'affiche | |
 | ☐ | Refus d'un bungalow inexistant | |

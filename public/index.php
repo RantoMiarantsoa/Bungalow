@@ -1,11 +1,10 @@
 <?php
 declare(strict_types=1);
-
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
-
+use Bungalows\Validation;
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 /**
@@ -42,7 +41,24 @@ function demande(): array
         'enfants' => (int) $d->enfants,
     ];
 }
+function capacite(int $id): int
+{
+    $db = Base::ouvrir();
 
+    $stmt = $db->prepare(
+        'SELECT capacite FROM bungalow WHERE id = :id'
+    );
+
+    $stmt->execute(['id' => $id]);
+
+    $capacite = $stmt->fetchColumn();
+
+    if ($capacite === false) {
+        throw new RuntimeException("Bungalow introuvable.");
+    }
+
+    return (int) $capacite;
+}
 /** Date du jour du formulaire (simulation). Par défaut : la vraie date du jour. */
 function jourDuFormulaire(): string
 {
@@ -56,5 +72,40 @@ Flight::route('GET /', fn () => page());
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
+Flight::route('POST /devis', function () {
+
+    $data = demande();
+    $capacite = capacite($data['id_bungalow']);
+$erreurs = [];
+
+  $erreurs = array_merge(
+    $erreurs,
+    Validation::verifierReservation(
+        $data['depart'],
+        $data['arrivee'],
+        $data['adultes']
+    )
+);
+
+$erreurs = array_merge(
+    $erreurs,
+    Validation::verifierCapacite($data['adultes'],$data['enfants'],$capacite)
+);
+
+    if (!empty($erreurs)) {
+        page([
+            'saisie' => $data,
+            'resultat' => [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ]
+        ]);
+
+        return;
+    }
+
+});
 
 Flight::start();
