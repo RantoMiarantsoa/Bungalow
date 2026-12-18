@@ -4,6 +4,8 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
+use Bungalows\Disponibilite;
+
 use Bungalows\Validation;
 use Bungalows\Tarif;
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -139,6 +141,49 @@ page([
         'reservable' => true
     ]
 ]);
+
+});
+
+
+
+
+Flight::route('POST /devis', function () {
+
+    $data = demande();
+    $db = Base::ouvrir();
+
+    $disponibilite = new Disponibilite($db);
+
+    $erreurs = $disponibilite->verifier(
+        $data['id_bungalow'],
+        $data['arrivee'],
+        $data['depart']
+    );
+
+    if (!empty($erreurs)) {
+
+        page([
+            'saisie' => $data,
+            'resultat' => [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ]
+        ]);
+
+        return;
+    }
+
+    page([
+        'saisie' => $data,
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [],
+            'detail' => [],
+            'reservable' => false
+        ]
+    ]);
 
 });
 
