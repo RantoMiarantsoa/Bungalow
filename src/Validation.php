@@ -7,7 +7,7 @@ use DateTimeImmutable;
 
 final class Validation
 {
-    public static function verifierReservation(
+    public static function verifierDate(
         string $depart,
         string $arrive,
         int $adulte

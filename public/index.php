@@ -1,10 +1,11 @@
 <?php
 declare(strict_types=1);
+
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
-
 use Bungalows\Base;
 use Bungalows\Validation;
+use Bungalows\Tarif;
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 /**
@@ -75,12 +76,26 @@ Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function () {
 
     $data = demande();
-    $capacite = capacite($data['id_bungalow']);
+    try {
+        $capacite = capacite($data['id_bungalow']);
+    } catch (RuntimeException $e) {
+        page([
+            'saisie' => $data,
+            'resultat' => [
+                'erreurs' => ['Bungalow inexistant.'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ]
+        ]);
+
+        return;
+    }
 $erreurs = [];
 
   $erreurs = array_merge(
     $erreurs,
-    Validation::verifierReservation(
+    Validation::verifierDate(
         $data['depart'],
         $data['arrivee'],
         $data['adultes']
@@ -91,6 +106,7 @@ $erreurs = array_merge(
     $erreurs,
     Validation::verifierCapacite($data['adultes'],$data['enfants'],$capacite)
 );
+
 
     if (!empty($erreurs)) {
         page([
@@ -105,6 +121,24 @@ $erreurs = array_merge(
 
         return;
     }
+
+   $total = Tarif::tarif(
+    $data['arrivee'],
+    $data['depart'],
+    $data['id_bungalow']
+);
+
+page([
+    'saisie' => $data,
+    'resultat' => [
+        'erreurs' => [],
+        'lignes' => [
+            ['Tarif total du séjour', $total]
+        ],
+        'detail' => [],
+        'reservable' => true
+    ]
+]);
 
 });
 

@@ -63,9 +63,9 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 |---|---|---|
 | x | Classe `Validation` : dates réelles `AAAA-MM-JJ`, arrivée non passée, départ strictement après l'arrivée | |
 | x| Capacité : `adultes + ceil(enfants/2)` ne dépasse pas la capacité du bungalow | |
-| ☐ | Durée maximale de 30 nuits, au moins 1 adulte | |
-| ☐ | Date invalide : **seul** ce refus s'affiche | |
-| ☐ | Refus d'un bungalow inexistant | |
+| x | Durée maximale de 30 nuits, au moins 1 adulte | |
+| x| Date invalide : **seul** ce refus s'affiche | |
+| x | Refus d'un bungalow inexistant | |
 
 ### Personne B : disponibilité (R2)
 
@@ -81,7 +81,7 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche |
 |---|---|
-| ☐ | Écrire la route `POST /devis` (courte) |
+| x| Écrire la route `POST /devis` (courte) |
 | ☐ | Dérouler les 15 jeux d'essai avec la date simulée `2026-12-18` |
 | ☐ | Répondre à la **question 2** dans `NOTES.md` |
 
@@ -99,7 +99,7 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | `Saison` : coefficient 100, 120 ou 150 pour une nuit (R5) | |
+| x | `Saison` : coefficient 100, 120 ou 150 pour une nuit (R5) | |
 | ☐ | `Tarif::prixNuit(base, date)` : saison × week-end, arrondi entier (R6) | |
 | ☐ | Week-end : vendredi et samedi à +20 % | |
 | ☐ | `Tarif::detailNuits(arrivee, depart)` : détail nuit par nuit | |
