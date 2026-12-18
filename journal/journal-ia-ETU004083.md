@@ -9,8 +9,8 @@
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 12h30| chat gpt| requette sql pour la disponibilite | modifier| | | |
-| 2 | | | | | | | |
+| 1 | 12h30| chat gpt| requette sql pour la disponibilite | modifier| | | ede05e9|
+| 2 |15h30 |chat gpt | remise| | | |ede05e9 |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)

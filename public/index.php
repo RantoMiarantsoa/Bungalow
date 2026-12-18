@@ -1,10 +1,12 @@
 <?php
 declare(strict_types=1);
+
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
+use Bungalows\Devis;
 
 use Bungalows\Validation;
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -77,6 +79,7 @@ Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function () {
 
     $data = demande();
+    $db = Base::ouvrir();
     $capacite = capacite($data['id_bungalow']);
 $erreurs = [];
 
@@ -108,12 +111,35 @@ $erreurs = array_merge(
         return;
     }
 
+    $devis = new Devis($db);
+
+    $remiseFidelite = $devis->remiseFidelite(
+        $data['email'],
+        $data['arrivee'],
+        $data['depart']
+    );
+
+    page([
+        'saisie' => $data,
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [
+                ['Client', $data['nom_client']],
+                ['Email', $data['email']],
+                ['Date d’arrivée', $data['arrivee']],
+                ['Date de départ', $data['depart']],
+                ['Remise fidélité', $remiseFidelite . ' %']
+            ],
+            'detail' => [],
+            'reservable' => false
+        ]
+    ]);
 });
 
 
 
 
-Flight::route('POST /devis', function () {
+Flight::route('POST /disponibilite', function () {
 
     $data = demande();
     $db = Base::ouvrir();
@@ -152,5 +178,6 @@ Flight::route('POST /devis', function () {
     ]);
 
 });
+
 
 Flight::start();
