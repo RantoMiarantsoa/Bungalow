@@ -37,6 +37,7 @@ public static function verifierDate(
             $erreurs[] = "Le séjour ne doit pas dépasser les 30 nuits.";
         }
 
+        
         $nuits = Dates::nuits($arrive, $depart);
 
         $minimum = 1;
@@ -44,6 +45,7 @@ public static function verifierDate(
         foreach ($nuits as $nuit) {
             $moisJour = substr($nuit, 5, 5);
 
+          
             if ($moisJour >= '12-24' || $moisJour <= '01-01') {
                 $minimum = 5;
                 break;

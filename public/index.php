@@ -8,6 +8,8 @@ use Bungalows\Disponibilite;
 
 use Bungalows\Validation;
 use Bungalows\Tarif;
+use Bungalows\Saison;
+
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 /**
@@ -78,9 +80,11 @@ Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function () {
 
     $data = demande();
+
+    // 1. Vérifier le bungalow
     try {
         $capacite = capacite($data['id_bungalow']);
-    } catch (RuntimeException $e) {
+    } catch (\RuntimeException $e) {
         page([
             'saisie' => $data,
             'resultat' => [
@@ -90,26 +94,27 @@ Flight::route('POST /devis', function () {
                 'reservable' => false
             ]
         ]);
-
         return;
     }
-$erreurs = [];
 
-  $erreurs = array_merge(
-    $erreurs,
-    Validation::verifierDate(
+    // 2. Vérifier les dates
+    $erreurs = Validation::verifierDate(
         $data['depart'],
         $data['arrivee'],
         $data['adultes']
-    )
-);
+    );
 
-$erreurs = array_merge(
-    $erreurs,
-    Validation::verifierCapacite($data['adultes'],$data['enfants'],$capacite)
-);
+    // 3. Vérifier la capacité
+    $erreurs = array_merge(
+        $erreurs,
+        Validation::verifierCapacite(
+            $data['adultes'],
+            $data['enfants'],
+            $capacite
+        )
+    );
 
-
+    // Arrêter si les données sont invalides
     if (!empty($erreurs)) {
         page([
             'saisie' => $data,
@@ -120,38 +125,11 @@ $erreurs = array_merge(
                 'reservable' => false
             ]
         ]);
-
         return;
     }
 
-   $total = Tarif::tarif(
-    $data['arrivee'],
-    $data['depart'],
-    $data['id_bungalow']
-);
-
-page([
-    'saisie' => $data,
-    'resultat' => [
-        'erreurs' => [],
-        'lignes' => [
-            ['Tarif total du séjour', $total]
-        ],
-        'detail' => [],
-        'reservable' => true
-    ]
-]);
-
-});
-
-
-
-
-Flight::route('POST /devis', function () {
-
-    $data = demande();
+ 
     $db = Base::ouvrir();
-
     $disponibilite = new Disponibilite($db);
 
     $erreurs = $disponibilite->verifier(
@@ -161,7 +139,6 @@ Flight::route('POST /devis', function () {
     );
 
     if (!empty($erreurs)) {
-
         page([
             'saisie' => $data,
             'resultat' => [
@@ -171,17 +148,30 @@ Flight::route('POST /devis', function () {
                 'reservable' => false
             ]
         ]);
-
         return;
     }
+
+$total = Tarif::tarif(
+    $data['arrivee'],
+    $data['depart'],
+    $data['id_bungalow']
+);
+   $details = Saison::detailNuits(
+    $data['arrivee'],
+    $data['depart'],
+    $data['id_bungalow']
+);
+
 
     page([
         'saisie' => $data,
         'resultat' => [
             'erreurs' => [],
-            'lignes' => [],
-            'detail' => [],
-            'reservable' => false
+            'lignes' => [
+                ['Tarif total du séjour', $total]
+            ],
+            'detail' => $details,
+            'reservable' => true
         ]
     ]);
 

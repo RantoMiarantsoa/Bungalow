@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Bungalows;
 
 use DateTimeImmutable;
-
+use RuntimeException;
 final class Saison{
 
     public static function coefficient(string $date): int
@@ -68,5 +68,28 @@ public static function coefficientWeekend(string $date): int
 
           return $tarifFinal;
     }
+
+   public static function detailNuits(
+    string $arrivee,
+    string $depart,
+    int $idBungalow
+): array {
+    $details = [];
+    $tarifBase = Tarif::prixBase($idBungalow);
+    $nuits = Dates::nuits($arrivee, $depart);
+
+    foreach ($nuits as $nuit) {
+        $prix = self::saison($nuit, $tarifBase);
+
+        // Format attendu par accueil.php :
+        // [date de la nuit, prix de la nuit]
+        $details[] = [
+            $nuit,
+            $prix
+        ];
+    }
+
+    return $details;
+}
 }
 

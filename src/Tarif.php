@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Bungalows;
 
 use DateTimeImmutable;
-
+use RuntimeException;
 final class Tarif{
     public static function prixBase(int $idBungalow): int
 {
