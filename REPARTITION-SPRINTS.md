@@ -109,12 +109,12 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | Remise de durée (R8) | |
-| ☐ | Remise de fidélité (R9) : requête SQL sur le courriel nettoyé, sauf haute saison | |
-| ☐ | Choix de la plus forte remise ; égalité : remise de durée (R10) | |
-| ☐ | Taxe de séjour : adultes, 7 premières nuits (R11) | |
-| ☐ | Acompte : 30 % arrondi au millier supérieur, plafonné au net ; net entier si arrivée dans moins de 7 jours (R12) | |
-| ☐ | Assemblage du résultat (`lignes`, `detail`, `reservable`) | |
+| x | Remise de durée (R8) | |
+| x | Remise de fidélité (R9) : requête SQL sur le courriel nettoyé, sauf haute saison | |
+| x | Choix de la plus forte remise ; égalité : remise de durée (R10) | |
+| x | Taxe de séjour : adultes, 7 premières nuits (R11) | |
+| x | Acompte : 30 % arrondi au millier supérieur, plafonné au net ; net entier si arrivée dans moins de 7 jours (R12) | |
+| x | Assemblage du résultat (`lignes`, `detail`, `reservable`) | |
 
 ### Ensemble
 
@@ -146,9 +146,9 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | Route `POST /reserver` : refait les contrôles et le devis | |
-| ☐ | Transaction `BEGIN IMMEDIATE` + `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`) | |
-| ☐ | Enregistrement du net, de la taxe et de l'acompte (versé) | |
+| x | Route `POST /reserver` : refait les contrôles et le devis | |
+| x | Transaction `BEGIN IMMEDIATE` + `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`) | |
+| x | Enregistrement du net, de la taxe et de l'acompte (versé) | |
 | ☐ | Script `concurrence.php` : deux connexions, (a) sans verrou : double réservation, (b) avec verrou : refus | |
 | ☐ | Vérifier que les séjours terminés (R9) ignorent les réservations annulées et futures | |
 

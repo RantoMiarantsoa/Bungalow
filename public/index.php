@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Disponibilite;
 use Bungalows\Devis;
+use Bungalows\Reservation;
 
 use Bungalows\Validation;
 use Bungalows\Tarif;
@@ -84,7 +85,7 @@ Flight::route('POST /devis', function () {
     $data = demande();
     $db = Base::ouvrir();
 
-    // 1. Vérifier si le bungalow existe
+
     try {
         $capacite = capacite($data['id_bungalow']);
     } catch (\RuntimeException $e) {
@@ -100,7 +101,7 @@ Flight::route('POST /devis', function () {
         return;
     }
 
-    // 2. Vérifier les dates
+
     $erreurs = Validation::verifierDate(
         $data['depart'],
         $data['arrivee'],
@@ -117,7 +118,7 @@ Flight::route('POST /devis', function () {
         )
     );
 
-    // 4. Vérifier la disponibilité
+    
     $disponibilite = new Disponibilite($db);
 
     $erreurs = array_merge(
@@ -129,7 +130,7 @@ Flight::route('POST /devis', function () {
         )
     );
 
-    // 5. Afficher toutes les erreurs trouvées
+
     if (!empty($erreurs)) {
         page([
             'saisie' => $data,
@@ -143,7 +144,7 @@ Flight::route('POST /devis', function () {
         return;
     }
 
-    // 6. Calculer la remise fidélité
+    
     $devis = new Devis($db);
 
     $remiseFidelite = $devis->remiseFidelite(
@@ -152,21 +153,21 @@ Flight::route('POST /devis', function () {
         $data['depart']
     );
 
-    // 7. Calculer le tarif
+
     $total = Tarif::tarif(
         $data['arrivee'],
         $data['depart'],
         $data['id_bungalow']
     );
 
-    // 8. Obtenir le détail des nuits
+    
     $details = Saison::detailNuits(
         $data['arrivee'],
         $data['depart'],
         $data['id_bungalow']
     );
 
-    // 9. Afficher le devis
+
     page([
         'saisie' => $data,
         'resultat' => [
@@ -186,4 +187,35 @@ Flight::route('POST /devis', function () {
 
 });
 
+Flight::route('POST /reserver', function () {
+
+    $data = demande();
+    $db = Base::ouvrir();
+
+    try {
+        $reservation = new Reservation($db);
+
+        $reservation->enregistrer($data);
+
+        page([
+            'saisie' => [],
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'Réservation enregistrée avec succès !'
+            ],
+            'resultat' => null
+        ]);
+
+    } catch (\Throwable $e) {
+
+        page([
+            'saisie' => $data,
+            'message' => [
+                'type' => 'erreur',
+                'texte' => $e->getMessage()
+            ],
+            'resultat' => null
+        ]);
+    }
+});
 Flight::start();
