@@ -11,7 +11,7 @@
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 13h| 1| creation disponibilite| ede05e9| | |
 | 2 |18/12 15h | 2| creation remise  |ede05e9 | | |
-| 3 | | | | | | |
+| 3 |18/12 16h|3| insertion reservation| ede05e9| | |
 
 ## Relectures croisées
 

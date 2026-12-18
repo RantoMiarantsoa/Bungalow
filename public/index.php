@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Disponibilite;
 use Bungalows\Devis;
+use Bungalows\Reservation;
 
 use Bungalows\Validation;
 use Bungalows\Tarif;
@@ -188,8 +189,40 @@ Flight::route('POST /devis', function () {
     ]);
 
 });
-Flight::route('POST /annuler/@id', function ($id) {
 
+Flight::route('POST /reserver', function () {
+    
+    $data = demande();
+    $db = Base::ouvrir();
+    
+    try {
+        $reservation = new Reservation($db);
+        
+        $reservation->enregistrer($data);
+        
+        page([
+            'saisie' => [],
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'Réservation enregistrée avec succès !'
+            ],
+            'resultat' => null
+        ]);
+
+    } catch (\Throwable $e) {
+
+        page([
+            'saisie' => $data,
+            'message' => [
+                'type' => 'erreur',
+                'texte' => $e->getMessage()
+                ],
+                'resultat' => null
+                ]);
+                }
+});
+            
+                Flight::route('POST /annuler/@id', function ($id) {
     $db = Base::ouvrir();
 
     $dateAnnulation = (string) Flight::request()->data->jour;
