@@ -78,14 +78,13 @@ Flight::route('GET /', fn () => page());
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
+
 Flight::route('POST /devis', function () {
 
     $data = demande();
     $db = Base::ouvrir();
-    $capacite = capacite($data['id_bungalow']);
-$erreurs = [];
 
-    // 1. Vérifier le bungalow
+    // 1. Vérifier si le bungalow existe
     try {
         $capacite = capacite($data['id_bungalow']);
     } catch (\RuntimeException $e) {
@@ -118,7 +117,19 @@ $erreurs = [];
         )
     );
 
-    // Arrêter si les données sont invalides
+    // 4. Vérifier la disponibilité
+    $disponibilite = new Disponibilite($db);
+
+    $erreurs = array_merge(
+        $erreurs,
+        $disponibilite->verifier(
+            $data['id_bungalow'],
+            $data['arrivee'],
+            $data['depart']
+        )
+    );
+
+    // 5. Afficher toutes les erreurs trouvées
     if (!empty($erreurs)) {
         page([
             'saisie' => $data,
@@ -132,6 +143,7 @@ $erreurs = [];
         return;
     }
 
+    // 6. Calculer la remise fidélité
     $devis = new Devis($db);
 
     $remiseFidelite = $devis->remiseFidelite(
@@ -140,70 +152,32 @@ $erreurs = [];
         $data['depart']
     );
 
+    // 7. Calculer le tarif
+    $total = Tarif::tarif(
+        $data['arrivee'],
+        $data['depart'],
+        $data['id_bungalow']
+    );
+
+    // 8. Obtenir le détail des nuits
+    $details = Saison::detailNuits(
+        $data['arrivee'],
+        $data['depart'],
+        $data['id_bungalow']
+    );
+
+    // 9. Afficher le devis
     page([
         'saisie' => $data,
         'resultat' => [
             'erreurs' => [],
             'lignes' => [
+                ['Tarif total du séjour', $total],
                 ['Client', $data['nom_client']],
                 ['Email', $data['email']],
                 ['Date d’arrivée', $data['arrivee']],
                 ['Date de départ', $data['depart']],
                 ['Remise fidélité', $remiseFidelite . ' %']
-            ],
-            'detail' => [],
-            'reservable' => false
-        ]
-    ]);
-});
-
-
-
-
-Flight::route('POST /disponibilite', function () {
-
-    $data = demande();
- 
-    $db = Base::ouvrir();
-    $disponibilite = new Disponibilite($db);
-
-    $erreurs = $disponibilite->verifier(
-        $data['id_bungalow'],
-        $data['arrivee'],
-        $data['depart']
-    );
-
-    if (!empty($erreurs)) {
-        page([
-            'saisie' => $data,
-            'resultat' => [
-                'erreurs' => $erreurs,
-                'lignes' => [],
-                'detail' => [],
-                'reservable' => false
-            ]
-        ]);
-        return;
-    }
-
-$total = Tarif::tarif(
-    $data['arrivee'],
-    $data['depart'],
-    $data['id_bungalow']
-);
-   $details = Saison::detailNuits(
-    $data['arrivee'],
-    $data['depart'],
-    $data['id_bungalow']
-);
-
-
-    page([
-        'saisie' => $data,
-        'resultat' => [
-            'erreurs' => [],
-            'lignes' => [
-                ['Tarif total du séjour', $total]
             ],
             'detail' => $details,
             'reservable' => true
@@ -211,6 +185,5 @@ $total = Tarif::tarif(
     ]);
 
 });
-
 
 Flight::start();
