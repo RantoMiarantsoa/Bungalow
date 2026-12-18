@@ -22,6 +22,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 |18/12 12:16 |1 |Validatio capacite R2 |`a4dcbab`|adulte:15,enfant 6 |Oubli du [] dans l'erreurs |
 | 3 | 18/12 12:33|1 |Sejour nuit |`687b6c4`  | arrive:19/12/2026,depart:20/01/2026, adulte:0 enfant:2| |
 | 4| 18/12 13:58|2 |Saison|`9c36df5`  | arrive:18/12/2026,depart:24/12/2026, tarif: 1 080 000 Ar| |
+| 4| 18/12 14:18|2 |TarifWeekend|`64db969`  | arrive:18/12/2026,depart:24/12/2026, tarif: 1 152 000 Ar| |
+
 
 ## Relectures croisées
 
