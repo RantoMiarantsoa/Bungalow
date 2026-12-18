@@ -1,2 +1,10 @@
 vendor
-data
+# Bases de données SQLite
+*.sqlite
+*.sqlite3
+*.db
+
+# Fichiers temporaires SQLite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal

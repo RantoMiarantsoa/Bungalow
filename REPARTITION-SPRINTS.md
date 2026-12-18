@@ -100,8 +100,8 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 | ✔ | Tâche | Hash |
 |---|---|---|
 | x | `Saison` : coefficient 100, 120 ou 150 pour une nuit (R5) | |
-| ☐ | `Tarif::prixNuit(base, date)` : saison × week-end, arrondi entier (R6) | |
-| ☐ | Week-end : vendredi et samedi à +20 % | |
+| x | `Tarif::prixNuit(base, date)` : saison × week-end, arrondi entier (R6) | |
+| x | Week-end : vendredi et samedi à +20 % | |
 | ☐ | `Tarif::detailNuits(arrivee, depart)` : détail nuit par nuit | |
 | ☐ | Séjour minimal (R7) : 5 nuits, 3 nuits ou 1 nuit | |
 
