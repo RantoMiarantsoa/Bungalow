@@ -71,18 +71,18 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | Remplir à la main le tableau des chevauchements, répondre à la **question 1** | |
-| ☐ | Classe `Disponibilite` : **une requête SQL** qui compte les conflits, paramètres liés | |
-| ☐ | Prise en compte des fermetures (mêmes bornes que les réservations) | |
-| ☐ | Paramètre optionnel « réservation à ignorer » | |
-| ☐ | Seules les réservations `CONFIRMEE` comptent | |
+| x | Remplir à la main le tableau des chevauchements, répondre à la **question 1** | |
+| x | Classe `Disponibilite` : **une requête SQL** qui compte les conflits, paramètres liés | |
+| x | Prise en compte des fermetures (mêmes bornes que les réservations) | |
+| x | Paramètre optionnel « réservation à ignorer » | |
+| x | Seules les réservations `CONFIRMEE` comptent | |
 
 ### Ensemble
 
 | ✔ | Tâche |
 |---|---|
-| ☐ | Écrire la route `POST /devis` (courte) |
-| ☐ | Dérouler les 15 jeux d'essai avec la date simulée `2026-12-18` |
+| x | Écrire la route `POST /devis` (courte) |
+| x | Dérouler les 15 jeux d'essai avec la date simulée `2026-12-18` |
 | ☐ | Répondre à la **question 2** dans `NOTES.md` |
 
 **Relecture croisée :** A relit `Disponibilite`, B relit `Validation`.

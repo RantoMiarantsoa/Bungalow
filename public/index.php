@@ -4,6 +4,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Disponibilite;
+
 use Bungalows\Validation;
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -105,6 +107,49 @@ $erreurs = array_merge(
 
         return;
     }
+
+});
+
+
+
+
+Flight::route('POST /devis', function () {
+
+    $data = demande();
+    $db = Base::ouvrir();
+
+    $disponibilite = new Disponibilite($db);
+
+    $erreurs = $disponibilite->verifier(
+        $data['id_bungalow'],
+        $data['arrivee'],
+        $data['depart']
+    );
+
+    if (!empty($erreurs)) {
+
+        page([
+            'saisie' => $data,
+            'resultat' => [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ]
+        ]);
+
+        return;
+    }
+
+    page([
+        'saisie' => $data,
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [],
+            'detail' => [],
+            'reservable' => false
+        ]
+    ]);
 
 });
 
