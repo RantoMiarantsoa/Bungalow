@@ -17,10 +17,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé | 
+| 1 | 18/12 11h14| 1 |Validation des dates (R1)|`5b49372`  |arrive:16/12/2026, depart:25/12/2026:refus  | Inversement du date depart et arrive, corrigé|
+| 2 |18/12 12:16 |1 |Validatio capacite R2 |`a4dcbab`|adulte:15,enfant 6 |Oubli du [] dans l'erreurs |
+| 3 | 18/12 12:33|1 |Sejour nuit |`687b6c4`  | arrive:19/12/2026,depart:20/01/2026, adulte:0 enfant:2| |
 
 ## Relectures croisées
 
