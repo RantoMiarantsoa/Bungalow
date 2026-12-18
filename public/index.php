@@ -82,7 +82,8 @@ $erreurs = [];
     $erreurs,
     Validation::verifierReservation(
         $data['depart'],
-        $data['arrivee']
+        $data['arrivee'],
+        $data['adultes']
     )
 );
 

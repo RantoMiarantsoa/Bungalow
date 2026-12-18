@@ -9,7 +9,8 @@ final class Validation
 {
     public static function verifierReservation(
         string $depart,
-        string $arrive
+        string $arrive,
+        int $adulte
     ): array {
         $erreurs = [];
 
@@ -31,6 +32,15 @@ final class Validation
             $erreurs[] = "Le départ doit être après l'arrivée.";
         }
 
+     $nuit = Dates::ecartJours($arrive, $depart);
+
+if ($nuit > 30) {
+    $erreurs[] = "Le séjour ne doit pas dépasser les 30 nuits.";
+}
+
+        if($adulte <1){
+            $erreurs[] = "Il faut au moin 1 adulte pour faire une réservation";
+        }
         return $erreurs;
     }
 
@@ -50,4 +60,6 @@ public static function verifierCapacite(
 
         return $erreurs;
     }
+
+    
 }
