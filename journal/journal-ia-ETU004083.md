@@ -2,6 +2,7 @@
 
 **Nom et prénom :** ANDRIAMPANANA Mamihaja Giovan
 **Numéro étudiant :** ETU004083
+**Binôme avec :**Arinaivo Andriatsihafa Ranto Miarantsoa(ETU003930)
 
 
 ## Journal

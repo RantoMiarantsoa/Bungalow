@@ -2,7 +2,7 @@
 
 **Nom et prénom :** ARINAIVO ANDRIATSIHAFA Ranto Miarantsoa
 **Numéro étudiant :**ETU003930
-**Binôme avec :** NOM Prénom (ETU0000)
+**Binôme avec :**Andriampanana Mamihaja Giovan(ETU004083)
 
 ## Mode d'emploi
 
@@ -38,7 +38,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 |0806292 |Ne pas creer de nouvel route | |
-| 2 | | | |
+| 2 | cc7dd6a|Ne pas toucher au fonction page | |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
@@ -47,4 +47,4 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|
 | 1 | `niveau-1` |niveau-1 | 92c3a04f556921fba4e815c26f6cf49b0f440ed1 
 | 2 | `niveau-2` |niveau-2 |53bafc8dbb6e8a2c6cc8faadb6b08b9ddcce5f5f
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` |niveau-3 |0806292abc8084b94e8b5cab1cad19fb39fa04a4
