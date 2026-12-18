@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Bungalows;
 
 use DateTimeImmutable;
-
+use PDO;
 final class Annulation
 {
     public static function pourcentage(
@@ -17,7 +17,7 @@ final class Annulation
         if ($annulation === null || $arrivee === null) {
             throw new \InvalidArgumentException("Date invalide.");
         }
-        $jours = Date::ecartJour($dateAnnulation,$dateArrivee);
+        $jours = Dates::ecartJours($dateAnnulation,$dateArrivee);
         if ($jours < 0) {
             return 100;
         }
@@ -52,7 +52,11 @@ final class Annulation
     int $verse,
     int $pourcentage
     ): array{
-        $penalite = (int) round($net * $pourcentage /100);
+      $penalite = (int) round(
+    $net * $pourcentage / 100,
+    0,
+    PHP_ROUND_HALF_UP
+);
 
         $remboursement = max(0,$verse- $penalite);
 
@@ -62,13 +66,12 @@ final class Annulation
         'remboursement' => $remboursement
     ];
     }
-
-    public static function recupererReservation(PDO $db, int $id): array|false
+public static function recupererReservation(PDO $db, int $id): array|false
 {
     $stmt = $db->prepare(
-        "SELECT arrivee, depart, net, verse
+        "SELECT arrivee, depart, net, verse, statut
          FROM reservation
-         WHERE id = :id AND statut = 'CONFIRMEE'"
+         WHERE id = :id"
     );
 
     $stmt->execute(['id' => $id]);
@@ -90,7 +93,6 @@ public static function verifierAnnulation(
         throw new \RuntimeException("Séjour déjà terminé.");
     }
 }
-
 public static function annuler(
     PDO $db,
     int $id,
@@ -99,7 +101,11 @@ public static function annuler(
     $reservation = self::recupererReservation($db, $id);
 
     if (!$reservation) {
-        return false;
+        throw new \RuntimeException("Réservation inconnue.");
+    }
+
+    if ($reservation['statut'] === 'ANNULEE') {
+        throw new \RuntimeException("Réservation déjà annulée.");
     }
 
     self::verifierAnnulation(

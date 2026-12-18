@@ -138,9 +138,9 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 | x | **Table de décision** dans `NOTES.md` (paliers × 2 saisons) | |
 | x | Classe `Annulation` : jours avant l'arrivée, seuils doublés si la **nuit d'arrivée** est de haute saison | |
 | x | Pénalité, remboursement et reste dû (`max(0, …)`) | |
-| ☐ | Suppression **logique** : statut `ANNULEE`, pénalité, remboursement, date | |
-| ☐ | Refus : réservation inconnue, déjà annulée, date d'annulation ≥ départ | |
-| ☐ | Route `POST /annuler/@id` | |
+|x| Suppression **logique** : statut `ANNULEE`, pénalité, remboursement, date | |
+| x| Refus : réservation inconnue, déjà annulée, date d'annulation ≥ départ | |
+| x| Route `POST /annuler/@id` | |
 
 ### Personne B : réservation sûre (R9, R15)
 

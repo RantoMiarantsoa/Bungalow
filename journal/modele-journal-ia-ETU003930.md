@@ -31,8 +31,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : l'utilisation du validation directe dans index.php , il avait utiliser directement le $data pour la functoion
-2. Une chose comprise grâce à elle :array_merge
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R1,R5,R7
+2. Une chose comprise grâce à elle :array_merge,PHP_ROUND_HALF_UP
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R1,R5,R7,R13,R14
 
 ## Déclaration
 
