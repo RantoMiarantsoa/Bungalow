@@ -22,6 +22,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 11h25|chat gpt |Explication du code dans index.php | | | | 5b49372|
 | 2 | | 11h30|chat gpt |Comment afficher l'erreur |gardé|relecture | 5b49372|
 | 3 | | 12:00|chat gpt |Comment utiliser la variable erreur pour tout les validations gardé| |relecture | 5b49372|
+| 3 | | 14:10|chat gpt |Verifier si un jour est wekend| gardé|jeu d'essaie | 5b49372|
 
 ## Bilan personnel (trois à cinq lignes)
 

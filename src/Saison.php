@@ -51,11 +51,20 @@ final class Saison{
 
         return (int) $coefficient;
     }
+public static function coefficientWeekend(string $date): int
+{
+    $jour = (int) (new DateTimeImmutable($date))->format('N');
 
+    if ($jour === 5 || $jour === 6) {
+        return 120;
+    }
+
+    return 100;
+}
     public static function saison($date,$tarif):int{
           $coefficient = self::coefficient($date);
-
-          $tarifFinal = (int) round($tarif * $coefficient / 100);
+        $weekend  = self::coefficientWeekend($date);
+          $tarifFinal = (int) round($tarif * $coefficient * $weekend / 10000);
 
           return $tarifFinal;
     }

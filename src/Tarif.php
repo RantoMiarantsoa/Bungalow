@@ -29,6 +29,8 @@ final class Tarif{
 
     return (int) $prix;
 }
+
+
     public static function tarif(string $arrive,string $depart,int $idBungalow){
         $prixBase = self::prixBase($idBungalow);
 
