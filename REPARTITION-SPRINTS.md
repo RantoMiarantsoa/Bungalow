@@ -44,11 +44,11 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Qui | Hash |
 |---|---|---|---|
-| ☐ | Créer le dépôt public vide, ajouter l'autre personne avec droit d'écriture | A | |
-| ☐ | `git init`, premier commit `Projet de départ`, `git push -u origin main` | A | |
-| ☐ | `git clone`, vérifier l'accès en navigation privée | B | |
-| ☐ | Copier les modèles vers `journal/journal-ETU…md` et `journal/journal-ia-ETU…md` | A et B | |
-| ☐ | `composer install` et `php -S localhost:8000 -t public`, vérifier que la page s'affiche | A et B | |
+| x | Créer le dépôt public vide, ajouter l'autre personne avec droit d'écriture | A | |
+| x | `git init`, premier commit `Projet de départ`, `git push -u origin main` | A | |
+| x | `git clone`, vérifier l'accès en navigation privée | B | |
+| x | Copier les modèles vers `journal/journal-ETU…md` et `journal/journal-ia-ETU…md` | A et B | |
+| x | `composer install` et `php -S localhost:8000 -t public`, vérifier que la page s'affiche | A et B | |
 | ☐ | Convenir des interfaces (voir section dédiée plus bas) | A et B | |
 
 ---
@@ -61,28 +61,28 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | Classe `Validation` : dates réelles `AAAA-MM-JJ`, arrivée non passée, départ strictement après l'arrivée | |
-| ☐ | Capacité : `adultes + ceil(enfants/2)` ne dépasse pas la capacité du bungalow | |
-| ☐ | Durée maximale de 30 nuits, au moins 1 adulte | |
-| ☐ | Date invalide : **seul** ce refus s'affiche | |
-| ☐ | Refus d'un bungalow inexistant | |
+| x | Classe `Validation` : dates réelles `AAAA-MM-JJ`, arrivée non passée, départ strictement après l'arrivée | |
+| x| Capacité : `adultes + ceil(enfants/2)` ne dépasse pas la capacité du bungalow | |
+| x | Durée maximale de 30 nuits, au moins 1 adulte | |
+| x| Date invalide : **seul** ce refus s'affiche | |
+| x | Refus d'un bungalow inexistant | |
 
 ### Personne B : disponibilité (R2)
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | Remplir à la main le tableau des chevauchements, répondre à la **question 1** | |
-| ☐ | Classe `Disponibilite` : **une requête SQL** qui compte les conflits, paramètres liés | |
-| ☐ | Prise en compte des fermetures (mêmes bornes que les réservations) | |
-| ☐ | Paramètre optionnel « réservation à ignorer » | |
-| ☐ | Seules les réservations `CONFIRMEE` comptent | |
+| x | Remplir à la main le tableau des chevauchements, répondre à la **question 1** | |
+| x | Classe `Disponibilite` : **une requête SQL** qui compte les conflits, paramètres liés | |
+| x | Prise en compte des fermetures (mêmes bornes que les réservations) | |
+| x | Paramètre optionnel « réservation à ignorer » | |
+| x | Seules les réservations `CONFIRMEE` comptent | |
 
 ### Ensemble
 
 | ✔ | Tâche |
 |---|---|
-| ☐ | Écrire la route `POST /devis` (courte) |
-| ☐ | Dérouler les 15 jeux d'essai avec la date simulée `2026-12-18` |
+| x | Écrire la route `POST /devis` (courte) |
+| x | Dérouler les 15 jeux d'essai avec la date simulée `2026-12-18` |
 | ☐ | Répondre à la **question 2** dans `NOTES.md` |
 
 **Relecture croisée :** A relit `Disponibilite`, B relit `Validation`.
@@ -99,29 +99,29 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | `Saison` : coefficient 100, 120 ou 150 pour une nuit (R5) | |
-| ☐ | `Tarif::prixNuit(base, date)` : saison × week-end, arrondi entier (R6) | |
-| ☐ | Week-end : vendredi et samedi à +20 % | |
-| ☐ | `Tarif::detailNuits(arrivee, depart)` : détail nuit par nuit | |
-| ☐ | Séjour minimal (R7) : 5 nuits, 3 nuits ou 1 nuit | |
+| x | `Saison` : coefficient 100, 120 ou 150 pour une nuit (R5) | |
+| x | `Tarif::prixNuit(base, date)` : saison × week-end, arrondi entier (R6) | |
+| x | Week-end : vendredi et samedi à +20 % | |
+| x| `Tarif::detailNuits(arrivee, depart)` : détail nuit par nuit | |
+| x | Séjour minimal (R7) : 5 nuits, 3 nuits ou 1 nuit | |
 
 ### Personne B : devis (R8 à R12)
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | Remise de durée (R8) | |
-| ☐ | Remise de fidélité (R9) : requête SQL sur le courriel nettoyé, sauf haute saison | |
-| ☐ | Choix de la plus forte remise ; égalité : remise de durée (R10) | |
-| ☐ | Taxe de séjour : adultes, 7 premières nuits (R11) | |
-| ☐ | Acompte : 30 % arrondi au millier supérieur, plafonné au net ; net entier si arrivée dans moins de 7 jours (R12) | |
-| ☐ | Assemblage du résultat (`lignes`, `detail`, `reservable`) | |
+| x | Remise de durée (R8) | |
+| x | Remise de fidélité (R9) : requête SQL sur le courriel nettoyé, sauf haute saison | |
+| x | Choix de la plus forte remise ; égalité : remise de durée (R10) | |
+| x | Taxe de séjour : adultes, 7 premières nuits (R11) | |
+| x | Acompte : 30 % arrondi au millier supérieur, plafonné au net ; net entier si arrivée dans moins de 7 jours (R12) | |
+| x | Assemblage du résultat (`lignes`, `detail`, `reservable`) | |
 
 ### Ensemble
 
 | ✔ | Tâche |
 |---|---|
-| ☐ | Dérouler les cas A à H et les cas de séjour minimal |
-| ☐ | Répondre aux **questions 3 et 4** dans `NOTES.md` |
+| x | Dérouler les cas A à H et les cas de séjour minimal |
+| x | Répondre aux **questions 3 et 4** dans `NOTES.md` |
 
 **Relecture croisée :** échange des rôles (A relit le devis de B, B relit le tarif de A).
 
@@ -135,20 +135,20 @@ La base (`schema.sql`, `seed.sql`) et la connexion (`src/Base.php`) sont déjà 
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | **Table de décision** dans `NOTES.md` (paliers × 2 saisons) | |
-| ☐ | Classe `Annulation` : jours avant l'arrivée, seuils doublés si la **nuit d'arrivée** est de haute saison | |
-| ☐ | Pénalité, remboursement et reste dû (`max(0, …)`) | |
-| ☐ | Suppression **logique** : statut `ANNULEE`, pénalité, remboursement, date | |
-| ☐ | Refus : réservation inconnue, déjà annulée, date d'annulation ≥ départ | |
-| ☐ | Route `POST /annuler/@id` | |
+| x | **Table de décision** dans `NOTES.md` (paliers × 2 saisons) | |
+| x | Classe `Annulation` : jours avant l'arrivée, seuils doublés si la **nuit d'arrivée** est de haute saison | |
+| x | Pénalité, remboursement et reste dû (`max(0, …)`) | |
+|x| Suppression **logique** : statut `ANNULEE`, pénalité, remboursement, date | |
+| x| Refus : réservation inconnue, déjà annulée, date d'annulation ≥ départ | |
+| x| Route `POST /annuler/@id` | |
 
 ### Personne B : réservation sûre (R9, R15)
 
 | ✔ | Tâche | Hash |
 |---|---|---|
-| ☐ | Route `POST /reserver` : refait les contrôles et le devis | |
-| ☐ | Transaction `BEGIN IMMEDIATE` + `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`) | |
-| ☐ | Enregistrement du net, de la taxe et de l'acompte (versé) | |
+| x | Route `POST /reserver` : refait les contrôles et le devis | |
+| x | Transaction `BEGIN IMMEDIATE` + `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`) | |
+| x | Enregistrement du net, de la taxe et de l'acompte (versé) | |
 | ☐ | Script `concurrence.php` : deux connexions, (a) sans verrou : double réservation, (b) avec verrou : refus | |
 | ☐ | Vérifier que les séjours terminés (R9) ignorent les réservations annulées et futures | |
 

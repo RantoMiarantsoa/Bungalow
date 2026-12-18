@@ -3,8 +3,17 @@ declare(strict_types=1);
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
-
 use Bungalows\Base;
+use Bungalows\Disponibilite;
+use Bungalows\Devis;
+use Bungalows\Reservation;
+
+use Bungalows\Validation;
+use Bungalows\Tarif;
+use Bungalows\Saison;
+use Bungalows\Annulation;
+use RuntimeException;
+use Throwable;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -42,7 +51,24 @@ function demande(): array
         'enfants' => (int) $d->enfants,
     ];
 }
+function capacite(int $id): int
+{
+    $db = Base::ouvrir();
 
+    $stmt = $db->prepare(
+        'SELECT capacite FROM bungalow WHERE id = :id'
+    );
+
+    $stmt->execute(['id' => $id]);
+
+    $capacite = $stmt->fetchColumn();
+
+    if ($capacite === false) {
+        throw new RuntimeException("Bungalow introuvable.");
+    }
+
+    return (int) $capacite;
+}
 /** Date du jour du formulaire (simulation). Par défaut : la vraie date du jour. */
 function jourDuFormulaire(): string
 {
@@ -57,4 +83,176 @@ Flight::route('GET /', fn () => page());
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
+Flight::route('POST /devis', function () {
+
+    $data = demande();
+    $db = Base::ouvrir();
+
+
+    try {
+        $capacite = capacite($data['id_bungalow']);
+    } catch (\RuntimeException $e) {
+        page([
+            'saisie' => $data,
+            'resultat' => [
+                'erreurs' => ['Bungalow inexistant.'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ]
+        ]);
+        return;
+    }
+
+
+    $erreurs = Validation::verifierDate(
+        $data['depart'],
+        $data['arrivee'],
+        $data['adultes']
+    );
+
+  
+    $erreurs = array_merge(
+        $erreurs,
+        Validation::verifierCapacite(
+            $data['adultes'],
+            $data['enfants'],
+            $capacite
+        )
+    );
+
+  
+    $disponibilite = new Disponibilite($db);
+
+    $erreurs = array_merge(
+        $erreurs,
+        $disponibilite->verifier(
+            $data['id_bungalow'],
+            $data['arrivee'],
+            $data['depart']
+        )
+    );
+
+  
+    if (!empty($erreurs)) {
+        page([
+            'saisie' => $data,
+            'resultat' => [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ]
+        ]);
+        return;
+    }
+
+  
+    $devis = new Devis($db);
+
+    $remiseFidelite = $devis->remiseFidelite(
+        $data['email'],
+        $data['arrivee'],
+        $data['depart']
+    );
+
+   
+    $total = Tarif::tarif(
+        $data['arrivee'],
+        $data['depart'],
+        $data['id_bungalow']
+    );
+
+ 
+    $details = Saison::detailNuits(
+        $data['arrivee'],
+        $data['depart'],
+        $data['id_bungalow']
+    );
+
+  
+    page([
+        'saisie' => $data,
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [
+                ['Tarif total du séjour', $total],
+                ['Client', $data['nom_client']],
+                ['Email', $data['email']],
+                ['Date d’arrivée', $data['arrivee']],
+                ['Date de départ', $data['depart']],
+                ['Remise fidélité', $remiseFidelite . ' %']
+            ],
+            'detail' => $details,
+            'reservable' => true
+        ]
+    ]);
+
+});
+
+Flight::route('POST /reserver', function () {
+    
+    $data = demande();
+    $db = Base::ouvrir();
+    
+    try {
+        $reservation = new Reservation($db);
+        
+        $reservation->enregistrer($data);
+        
+        page([
+            'saisie' => [],
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'Réservation enregistrée avec succès !'
+            ],
+            'resultat' => null
+        ]);
+
+    } catch (\Throwable $e) {
+
+        page([
+            'saisie' => $data,
+            'message' => [
+                'type' => 'erreur',
+                'texte' => $e->getMessage()
+                ],
+                'resultat' => null
+                ]);
+                }
+});
+            
+                Flight::route('POST /annuler/@id', function ($id) {
+    $db = Base::ouvrir();
+
+    $dateAnnulation = (string) Flight::request()->data->jour;
+
+    try {
+        $ok = Annulation::annuler(
+            $db,
+            (int) $id,
+            $dateAnnulation
+        );
+
+        if (!$ok) {
+            throw new RuntimeException(
+                "Réservation introuvable ou déjà annulée."
+            );
+        }
+
+        $message = [
+            'type' => 'ok',
+            'texte' => 'Réservation annulée avec succès.'
+        ];
+
+    } catch (Throwable $e) {
+
+        $message = [
+            'type' => 'erreur',
+            'texte' => $e->getMessage()
+        ];
+    }
+
+    page(['message' => $message]);
+});
 Flight::start();

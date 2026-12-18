@@ -97,20 +97,49 @@ $s = $saisie;
 <section>
   <h2>Réservations</h2>
   <table>
-    <tr><th>N°</th><th>Bungalow</th><th>Client</th><th>Séjour</th><th class="n">Net</th><th class="n">Versé</th><th>Statut</th><th></th></tr>
+    <tr>
+      <th>N°</th>
+      <th>Bungalow</th>
+      <th>Client</th>
+      <th>Séjour</th>
+      <th class="n">Net</th>
+      <th class="n">Versé</th>
+      <th>Statut</th>
+      <th></th>
+    </tr>
+
     <?php foreach ($reservations as $r): ?>
       <tr class="<?= $r['statut'] === 'ANNULEE' ? 'annulee' : '' ?>">
-        <td><?= $e($r['id']) ?></td><td><?= $e($r['bungalow']) ?></td><td><?= $e($r['nom_client']) ?></td>
+        <td><?= $e($r['id']) ?></td>
+        <td><?= $e($r['bungalow']) ?></td>
+        <td><?= $e($r['nom_client']) ?></td>
         <td><?= $e($r['arrivee']) ?> → <?= $e($r['depart']) ?></td>
-        <td class="n"><?= $ar($r['net']) ?></td><td class="n"><?= $ar($r['verse']) ?></td>
-        <td><?= $e($r['statut']) ?><?= $r['statut'] === 'ANNULEE' ? ' (pénalité ' . $ar($r['penalite']) . ', remb. ' . $ar($r['remboursement']) . ')' : '' ?></td>
-        <td><?php if ($r['statut'] === 'CONFIRMEE'): ?>
-          <form method="post" action="/annuler/<?= $e($r['id']) ?>"><input type="hidden" name="jour" value="<?= $e($jour) ?>"><button>Annuler</button></form>
-        <?php endif; ?></td>
+        <td class="n"><?= $ar($r['net']) ?></td>
+        <td class="n"><?= $ar($r['verse']) ?></td>
+        <td>
+          <?= $e($r['statut']) ?>
+          <?= $r['statut'] === 'ANNULEE'
+              ? ' (pénalité ' . $ar($r['penalite']) .
+                ', remb. ' . $ar($r['remboursement']) . ')'
+              : '' ?>
+        </td>
+        <td>
+          <?php if ($r['statut'] === 'CONFIRMEE'): ?>
+            <form method="post" action="/annuler/<?= $e($r['id']) ?>">
+              <input type="hidden" name="jour" value="<?= $e($jour) ?>">
+              <button>Annuler</button>
+            </form>
+          <?php endif; ?>
+        </td>
       </tr>
     <?php endforeach; ?>
   </table>
-  <p><small>Date du jour utilisée pour l'annulation : <?= $e($jour) ?> (modifiable dans le formulaire).</small></p>
+
+  <p>
+    <small>Date du jour utilisée pour l'annulation :
+      <?= $e($jour) ?> (modifiable dans le formulaire).
+    </small>
+  </p>
 </section>
 </main>
 </body>
